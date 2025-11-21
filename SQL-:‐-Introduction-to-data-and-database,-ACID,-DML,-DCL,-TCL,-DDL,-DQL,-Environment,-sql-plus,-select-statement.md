@@ -174,14 +174,19 @@ as is not mandatory. It will still take the alias.
 
 Select employee_id empno, first_name as "First Name", last_name "Last name", salary as "Montly Salary", (salary *10)/100 "PF" from employees;
 
-Select employee_id empno, first_name as "First Name", last_name "Last name", salary as "Montly Salary", (salary *10)/100 "PF", salary * 4 "Queterly Salary" from employees where salary > 10000;
+Select employee_id empno, first_name || last_name "Full name", salary as "Montly Salary", (salary *10)/100 "PF", salary * 4 "Queterly Salary" from employees where salary > 10000;
 
 <img width="1895" height="932" alt="image" src="https://github.com/user-attachments/assets/7bc44f93-1cc6-487a-9d31-f393f6e45765" />
 
 
 Select employee_id as empno, first_name || last_name "Full Name", salary "Montly Salary" from employees;
 
+Select employee_id empno, first_name || ' ' || last_name "Full name", salary as "Montly Salary", (salary *10)/100 "PF", salary * 4 "Queterly Salary" from employees where salary > 10000;
 
+<img width="1881" height="885" alt="image" src="https://github.com/user-attachments/assets/ef022da0-bc0f-40ae-9db5-f08966d2abed" />
+
+
+<img width="1899" height="563" alt="image" src="https://github.com/user-attachments/assets/4d373486-18cf-4286-80c9-d406d869b0c2" />
 
 
 || (double pipeline ) is called concatenate operator.  
@@ -190,8 +195,12 @@ This one wil not have a space between first name and last name. So,
 Select employee_id empno, first_name || last_name "Full name", salary as "Montly Salary", (salary *10)/100 "PF", salary * 4 "Queterly Salary" from employees where salary > 10000;
 
 
-Select employee_id as empno, first_name || ' ' || last_name "Full Name", salary "Montly Salary" from employees;
+<img width="1899" height="563" alt="image" src="https://github.com/user-attachments/assets/b3b29cbd-e8ef-4284-a3f4-8ea1e7b11f36" />
 
+
+
+
+<img width="1899" height="563" alt="image" src="https://github.com/user-attachments/assets/cf1363f0-6252-439f-a61c-7049979651a5" />
 
 
 
@@ -200,12 +209,14 @@ This is the correct one. Use single quotes inside the concatenation operator.
 Select employee_id as empno, first_name || ' ' || last_name "Full Name", salary "Montly Salary" from employees where Salary > 10000;
 
 
+<img width="1899" height="563" alt="image" src="https://github.com/user-attachments/assets/0ee08395-a59a-4259-a9c7-cba2aed22904" />
 
 
 Displays the records of the ones whose salary is more than 10000. 
 
 Select employee_id as empno, first_name || ' ' || last_name "Full Name", salary "Montly Salary" from employees where Salary < 10000;
 
+<img width="1899" height="563" alt="image" src="https://github.com/user-attachments/assets/c3cc05be-a1a1-4233-9269-dd2146c8bed4" />
 
 
 
@@ -214,6 +225,7 @@ Displays the records of the ones whose salary is less than 10000.
 Select employee_id as empno, first_name || ' ' || last_name "Full Name", salary "Montly Salary" from employees where Salary = 10000;
 
 
+<img width="1906" height="962" alt="image" src="https://github.com/user-attachments/assets/dfbe39cf-b320-45d5-9444-11515cf6a34b" />
 
 
 
@@ -222,7 +234,7 @@ Displays the records of the ones whose salary is  equal to 10000.
 Select employee_id as empno, first_name || ' ' || last_name "Full Name", salary "Montly Salary" from employees where Salary >= 10000;
 
 
-
+Select employee_id empno, first_name || last_name "Full name", salary as "Montly Salary", (salary *10)/100 "PF", salary * 4 "Queterly Salary" from employees where salary <= 10000 and dept_id = 80;
 
 
 Displays the records of the ones whose salary is greater than and equal to 10000. 
@@ -237,9 +249,12 @@ Displays the records of the ones who work on department 80 and whose salary is g
 Select employee_id as empno, first_name || ' ' || last_name "Full Name", salary "Montly Salary" from employees where dept_id = 50 or dept_id = 80;
 
 
+<img width="1911" height="713" alt="image" src="https://github.com/user-attachments/assets/251a8554-1613-4d37-8b33-c328fb7fad5e" />
 
 
 Displays the records of the ones who work on department 80 or department 50. 
 
 
+Select employee_id empno, first_name || ' ' || last_name "Full name", salary as "Montly Salary", (salary *10)/100 "PF", salary * 4 "Queterly Salary" from employees where department_id = 80 or department_id = 50;
 
+<img width="1902" height="970" alt="image" src="https://github.com/user-attachments/assets/3b8058ea-81d1-40e9-af92-86fc2697e073" />
