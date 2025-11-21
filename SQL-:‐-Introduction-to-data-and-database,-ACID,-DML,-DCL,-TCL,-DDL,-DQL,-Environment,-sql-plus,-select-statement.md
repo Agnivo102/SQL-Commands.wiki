@@ -102,12 +102,17 @@ Table and views are 2 types of objects we will deal with.
 
 Select * from tab; :- tab is a table which will store all the object or tables information of the user. ';' explain to the system that the query is completed. 
 
+<img width="900" height="866" alt="image" src="https://github.com/user-attachments/assets/dc57d353-85eb-4feb-8bfe-fbb661ca0e05" />
 
 
 The answer is in an unstructured format. Because the first column tname is taking so much space. For that
 
 
+
 col tname for a20 :- col is the short form of column. tname is the name of the column. for a20 will only take 20 characters for the column tname. 
+
+
+<img width="548" height="425" alt="image" src="https://github.com/user-attachments/assets/ede4d3f4-44f8-401d-8595-9af79c155e46" />
 
 
 
@@ -122,10 +127,11 @@ We store mainly in tables.
 
 desc tablename :- Description of the table. Like the name of its fields (columns), their types, and whether the values of them can be null or not. 
 
+<img width="767" height="324" alt="image" src="https://github.com/user-attachments/assets/5bd4e934-09af-4620-9897-d4eca08ef865" />
+
 
 
 set line 100 :- set that the screen will display 100 characters in a single line so that there are no overlap. 
-
 
 
 
@@ -133,9 +139,14 @@ set pagesize 150 :- set the page size over 150.
 
 
 
-
 Select employee_id, salary from employees:
 
+<img width="1038" height="970" alt="image" src="https://github.com/user-attachments/assets/10b46051-2874-4008-8172-f74efd828530" />
+
+Lets increase the page size.
+
+
+<img width="880" height="921" alt="image" src="https://github.com/user-attachments/assets/0336b5d5-2f9f-4735-8836-3b2526dac275" />
 
 
 
@@ -143,6 +154,7 @@ Display these 2 columns.
 
 Select employee_id as empno, salary as "Montly Salary" from employees;
 
+<img width="888" height="827" alt="image" src="https://github.com/user-attachments/assets/fe15e667-a200-4840-9d05-e5e9bb280cb1" />
 
 
 
@@ -150,19 +162,21 @@ Display these 2 couluns but with these new names as the heading. When using any 
 
 
 
-Select employee_id as empno, (salary * 12) 
-"Yearly Salary" from employees; 
+Select employee_id as empno, (salary * 12) "Yearly Salary" from employees; 
+
+
+<img width="919" height="473" alt="image" src="https://github.com/user-attachments/assets/ab100f04-f968-4180-b5ed-13fabeb6bfee" />
 
 
 
-
-
-As is not mandatory. It will still take the alias. 
+as is not mandatory. It will still take the alias. 
 
 
 Select employee_id empno, first_name as "First Name", last_name "Last name", salary as "Montly Salary", (salary *10)/100 "PF" from employees;
 
+Select employee_id empno, first_name as "First Name", last_name "Last name", salary as "Montly Salary", (salary *10)/100 "PF", salary * 4 "Queterly Salary" from employees where salary > 10000;
 
+<img width="1895" height="932" alt="image" src="https://github.com/user-attachments/assets/7bc44f93-1cc6-487a-9d31-f393f6e45765" />
 
 
 Select employee_id as empno, first_name || last_name "Full Name", salary "Montly Salary" from employees;
@@ -173,7 +187,7 @@ Select employee_id as empno, first_name || last_name "Full Name", salary "Montly
 || (double pipeline ) is called concatenate operator.  
 This one wil not have a space between first name and last name. So, 
 
-
+Select employee_id empno, first_name || last_name "Full name", salary as "Montly Salary", (salary *10)/100 "PF", salary * 4 "Queterly Salary" from employees where salary > 10000;
 
 
 Select employee_id as empno, first_name || ' ' || last_name "Full Name", salary "Montly Salary" from employees;
