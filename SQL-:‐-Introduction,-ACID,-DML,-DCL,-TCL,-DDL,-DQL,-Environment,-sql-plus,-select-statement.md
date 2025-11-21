@@ -1,0 +1,231 @@
+Any meaningful information is data. 
+
+Any place where data is stored is a database. Maximum of them are unstructured database. 
+
+If the data is in row and column format then its a structured database. 
+
+d is data. db is database. ms is management system. 
+
+With a dbms we can't form relation between multiple database. 
+
+So there came the concept of rdbms. 
+
+Any application that follows 12 rules of cords can be called a rdbms. 
+
+We use database for transaction like entering some values, retrieving some values. 
+
+Each column is called field, each row is called record. 
+
+Transactions can only be done through SQL. 
+
+All transaction follows property of ACID :- 
+
+A :- Atomicity:- Any transaction that begins must begin. In between if its interrupted is not a transaction. 
+
+C :-  Consistency :- The volume of data before the transaction and after the transaction is the same. 
+
+I :- Isolation:- All transactions are Isolated to each other. 
+
+D :- Durability :- When I saved data into the database it will remain the same unless someone changes it. 
+
+If the database is in server we can use a tool called SQL+ to connect to that database. To interact with the database we will use SQL. 
+
+SQL :-  5 types
+
+DDL : Data Definition Language 
+DML : Data Manipulation Language 
+DCL : Data Control Language
+TCL : Transaction Control Language
+DQL : Data Query Language
+
+
+DDL               DML          DCL          TCL           DQL
+Create          Insert        Grant     Commit  Select
+Alter              Update     Revoke  Rollback
+Drop              Delete
+Truncate 
+
+In a linux system there is a system directory etc. Inside there is a file oratab which contains information about databases. 
+
+
+<img width="977" height="592" alt="image" src="https://github.com/user-attachments/assets/5d29f0d2-2a06-4d8b-8ce0-7665cfe75964" />
+
+Forget the comments. Look at the last 2 lines. They are the databases in the system. 
+
+In linux every thing is a process. A database running is also a process. Lets check is the database is running or not.
+
+ps -ef | grep pmon :- pmon is process monitor of oracle database in linux.  
+
+<img width="730" height="130" alt="image" src="https://github.com/user-attachments/assets/5ed383cc-a8b1-4958-829b-154064fb284e" />
+
+This database is running. 
+
+
+. oraenv :- Set up an oracle environment
+
+give the database name. 
+
+
+<img width="802" height="164" alt="image" src="https://github.com/user-attachments/assets/61c390ea-58ac-466a-ba58-9ebbe13d99f3" />
+
+
+sqlplus hr/oracle : sqlplus is the tool to connect with a database in server. hr is the user name. oracle is the password. 
+
+
+<img width="778" height="293" alt="image" src="https://github.com/user-attachments/assets/f576037e-19cc-443c-9f98-781f5eead370" />
+
+
+The database environment is open. You can write SQL statements in this. 
+
+show user: to know who am I, like whoami in linux.
+
+Also sql is not case sensetive
+
+<img width="285" height="111" alt="image" src="https://github.com/user-attachments/assets/b95a5b49-a0c7-4862-b071-90d44f622615" />
+
+
+clear screen : to clear the screen.
+
+3 ways to get out of sqlplus:- 
+i. Press !. This will temporarily exit the sqlplus. If typed "exit" here it will again go into the sqlplus. 
+ii. Press ho. This will also temporarily exit the sqlplus. If typed "exit" here it will again go into the sqlplus. 
+iii. Press exit. This will also permanently exit the sqlplus.
+
+Shift cmd c copies in linux. 
+
+
+Data center is the building which stores the server. These server store the data base. 
+
+Database has objects. Objects are tables, views, functions, triggers, procedures, cursors, packages. We store data in the objects. 
+
+Table and views are 2 types of objects we will deal with. 
+
+Select * from tab; :- tab is a table which will store all the object or tables information of the user. ';' explain to the system that the query is completed. 
+
+
+
+The answer is in an unstructured format. Because the first column tname is taking so much space. For that
+
+
+col tname for a20 :- col is the short form of column. tname is the name of the column. for a20 will only take 20 characters for the column tname. 
+
+
+
+
+r :- r means repeat last command. 
+
+
+
+l :- Display  the last queries used. 
+
+We store mainly in tables. 
+
+desc tablename :- Description of the table. Like the name of its fields (columns), their types, and whether the values of them can be null or not. 
+
+
+
+set line 100 :- set that the screen will display 100 characters in a single line so that there are no overlap. 
+
+
+
+
+set pagesize 150 :- set the page size over 150. 
+
+
+
+
+Select employee_id, salary from employees:
+
+
+
+
+Display these 2 columns. 
+
+Select employee_id as empno, salary as "Montly Salary" from employees;
+
+
+
+
+Display these 2 couluns but with these new names as the heading. When using any special character as an alias put it inside double quote. Also without double quotes it will only display in capital letter format. Inside double quotes any format we give will display. 
+
+
+
+Select employee_id as empno, (salary * 12) 
+"Yearly Salary" from employees; 
+
+
+
+
+
+As is not mandatory. It will still take the alias. 
+
+
+Select employee_id empno, first_name as "First Name", last_name "Last name", salary as "Montly Salary", (salary *10)/100 "PF" from employees;
+
+
+
+
+Select employee_id as empno, first_name || last_name "Full Name", salary "Montly Salary" from employees;
+
+
+
+
+|| (double pipeline ) is called concatenate operator.  
+This one wil not have a space between first name and last name. So, 
+
+
+
+
+Select employee_id as empno, first_name || ' ' || last_name "Full Name", salary "Montly Salary" from employees;
+
+
+
+
+This is the correct one. Use single quotes inside the concatenation operator. 
+
+Select employee_id as empno, first_name || ' ' || last_name "Full Name", salary "Montly Salary" from employees where Salary > 10000;
+
+
+
+
+Displays the records of the ones whose salary is more than 10000. 
+
+Select employee_id as empno, first_name || ' ' || last_name "Full Name", salary "Montly Salary" from employees where Salary < 10000;
+
+
+
+
+Displays the records of the ones whose salary is less than 10000. 
+
+Select employee_id as empno, first_name || ' ' || last_name "Full Name", salary "Montly Salary" from employees where Salary = 10000;
+
+
+
+
+
+Displays the records of the ones whose salary is  equal to 10000. 
+
+Select employee_id as empno, first_name || ' ' || last_name "Full Name", salary "Montly Salary" from employees where Salary >= 10000;
+
+
+
+
+
+Displays the records of the ones whose salary is greater than and equal to 10000. 
+
+Select employee_id as empno, first_name || ' ' || last_name "Full Name", salary "Montly Salary" from employees where Salary >= 10000 and dept_id = 80;
+
+
+
+
+Displays the records of the ones who work on department 80 and whose salary is greater than and equal to 10000. 
+
+Select employee_id as empno, first_name || ' ' || last_name "Full Name", salary "Montly Salary" from employees where dept_id = 50 or dept_id = 80;
+
+
+
+
+Displays the records of the ones who work on department 80 or department 50. 
+
+
+
