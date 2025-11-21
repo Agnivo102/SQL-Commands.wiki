@@ -1,1 +1,1 @@
-Welcome to the SQL-Commands wiki!
+Welcome to the SQL-Commands wiki! Contains information about basic sql. 
