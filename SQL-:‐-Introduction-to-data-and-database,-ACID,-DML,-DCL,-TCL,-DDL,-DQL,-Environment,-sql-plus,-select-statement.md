@@ -69,7 +69,7 @@ give the database name.
 <img width="802" height="164" alt="image" src="https://github.com/user-attachments/assets/61c390ea-58ac-466a-ba58-9ebbe13d99f3" />
 
 
-sqlplus hr/oracle : sqlplus is the tool to connect with a database in server. hr is the user name. oracle is the password. 
+sqlplus hr/oracle : sqlplus is the tool to connect with a database. Database can be anywhere but we need sqlplus to connect to it. hr is the user name. oracle is the password. 
 
 
 <img width="778" height="293" alt="image" src="https://github.com/user-attachments/assets/f576037e-19cc-443c-9f98-781f5eead370" />
