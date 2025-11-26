@@ -6,6 +6,7 @@ Select employee_id as empno, first_name || ' ' || last_name "Full Name", salary 
 Select employee_id as empno, first_name || ' ' || last_name "Full Name", salary "Montly Salary" from employees where salary between 8000 and 15000;
 
 
+<img width="1640" height="760" alt="image" src="https://github.com/user-attachments/assets/6f829f13-01a2-48d8-b972-1e11f09d03e0" />
 
 
 Select employee_id as empno, first_name || ' ' || last_name "Full Name", salary "Montly Salary" from employees where commision is null;
