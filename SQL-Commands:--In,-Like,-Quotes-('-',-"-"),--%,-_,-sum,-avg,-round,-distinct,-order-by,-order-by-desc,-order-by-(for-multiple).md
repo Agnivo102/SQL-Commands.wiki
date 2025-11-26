@@ -1,6 +1,8 @@
 Select employee_id as empno, first_name || ' ' || last_name "Full Name", salary "Montly Salary" from employees where department_id in (50, 80);
 
 
+<img width="1604" height="691" alt="image" src="https://github.com/user-attachments/assets/6735676a-9d65-4b30-88be-c9f571aea38c" />
+
 
 
 Select employee_id as empno, first_name || ' ' || last_name "Full Name", salary "Montly Salary" from employees where salary between 8000 and 15000;
