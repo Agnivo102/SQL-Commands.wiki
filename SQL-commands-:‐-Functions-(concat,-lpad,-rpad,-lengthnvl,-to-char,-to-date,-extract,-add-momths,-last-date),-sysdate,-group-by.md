@@ -45,6 +45,15 @@ Select employee_id, hire_date from employees;
 
 Select employee_id, hire_date, to_char(hire_date, 'dd/mm/yyyy') from employees;
 
+<img width="1594" height="744" alt="image" src="https://github.com/user-attachments/assets/6633cdc7-0114-4432-9b88-774013ed6c15" />
+
+
+<img width="1589" height="702" alt="image" src="https://github.com/user-attachments/assets/82481c7d-bcf0-49ef-a2a3-bf754561e64c" />
+
+
+<img width="1606" height="740" alt="image" src="https://github.com/user-attachments/assets/804ef3c1-9e79-4103-86be-8cfabc2c20da" />
+
+
 To char changes the date format to string format and we can set to any kind of format we want. 
 
 
