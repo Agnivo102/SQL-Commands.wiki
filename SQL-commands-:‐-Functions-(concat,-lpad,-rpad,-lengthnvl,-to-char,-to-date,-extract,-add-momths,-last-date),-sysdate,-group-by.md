@@ -1,5 +1,5 @@
 Concatenate : 
-select employee_id, concate(first_name, last_name) "Full name" ftom employees;
+select employee_id, concat(first_name, last_name) "Full name" from employees;
 
 Similar to ( first_name || last_name ).
 
@@ -13,14 +13,14 @@ Select rpad(first_name, 20, '#') from employees;
 
 This will also make the first_name columns have exactly 20 characters by adding remaining characters will be filled by # in the right side. These 2 functions always tames space as by default. 
 
-Select concate(rpad(first_name, 20, ' '), last_name) "Full name" from employees;
+Select concat(rpad(first_name, 20, ' '), last_name) "Full name" from employees;
 
 col "Full name" for a30;
 
 
 This is giving too many extra space between the names. 
 
-Select concate(rpad(first_name,  length(first_name)+1, ' '), last_name) "Full name" from employees;
+Select concat(rpad(first_name,  length(first_name)+1, ' '), last_name) "Full name" from employees;
 
 All names are of different characters so a fixed number will not work here. So use a dynamic value which comes from the length function. 
 
