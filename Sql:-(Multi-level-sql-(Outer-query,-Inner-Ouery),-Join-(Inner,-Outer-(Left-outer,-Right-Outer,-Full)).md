@@ -13,18 +13,28 @@ Displays the employee who receives maximum salary. In where cause we can't write
 
 Select employee_id, first_name || ' ' || last_name "Full name" from employees where salary = (Select max(salary) from employees);
 
+<img width="809" height="178" alt="image" src="https://github.com/user-attachments/assets/c7998f88-e69d-4e72-8c9a-c71c7587a263" />
+
+
+
 The first query is called outer query and the query in the bracket is called inner query or sub query. Inner query always executes first. The inner query will give the max salary value and the outer query will become this : 
 
 Select employee_id, first_name || ' ' || last_name "Full name" from employees where salary = 24000; 
+
+
 
 This will give the name of the employee who earns maximum salary. 
 
 We can write n number inner queries in a sql query. 
 
 
+
 Select max(salary) from employees where salary < (select max(salary) from employees);
 
 This will give the second highest salary. 
+
+<img width="811" height="189" alt="image" src="https://github.com/user-attachments/assets/3d823024-b9c6-45a1-a7ca-e3b6f06a63a9" />
+
 
 
 
@@ -34,9 +44,16 @@ Select employee_id, first_name || ' ' || last_name "Full name" from employees wh
 This will give the  person who is earning the second highest salary. The inner most query will execute first. So this "select max(salary) from employees" will execute first. Then this will execute. Select max(salary) from employees where salary < 24000. This will return the second highest salary. So finally the outer query will execute which will give the name of the person earning that salary. 
 
 
+<img width="824" height="226" alt="image" src="https://github.com/user-attachments/assets/a2c56e0a-dbf9-4297-92bd-8be1becd8ed6" />
+
+
+
 Select employee_id, first_name || ' ' || last_name "Full name" from employees where salary > (select avg(salary) from employees);
 
 Will the display the employee who are earning more that the average salary. 
+
+<img width="828" height="524" alt="image" src="https://github.com/user-attachments/assets/8cf6a24a-7109-44cc-8939-64034d0572d6" />
+
 
 Join:-  
 1. Inner Join or equi join
@@ -64,83 +81,46 @@ If values are common between 2 tables then only those common values will be disp
 
 Employee
 
-Id                             Salary                          dept_id                   
-1                               373377                             20
-5                               834474                             30
-6                               7363736                           50                  
-8                               373377                             60
-9                               834474                             80
-10                             834474                            110
-11                             834474                            120
+<img width="1145" height="557" alt="image" src="https://github.com/user-attachments/assets/f469975e-c612-4fee-8ea8-69c159fcd61d" />
 
 
 
 Department
 
-
-dept_id                   dept_name      
-10                        Security           
-20                        IT                                       
-30                        Admin                              
-50                        Advertisement                               
-60                        Finance                           
-80                             Management                  
-100                           HR                                     
+<img width="1050" height="598" alt="image" src="https://github.com/user-attachments/assets/fd415fca-ee34-4a01-8361-6adac5bb8f85" />
+                                  
 
 For example with the above table
 
 Inner join: Display:
 
-Id          Salary               dept_id  dept_name
-1           373377             20          IT
-5           834474             30          Admin
-6           7363736           50         Advertisement             
-8           373377             60         Finance 
-9           834474             80         Management
+<img width="1115" height="600" alt="image" src="https://github.com/user-attachments/assets/831352f0-f945-46fb-b079-815f51348517" />
+
 
 Only the records containing the common values in dept_id field 20, 30, 50, 60 and 80 are displayed in both tables. 
 
 
 Left Outer join: Display:
 
-Id          Salary            dept_id     dept_name
-1           373377             20          IT
-5           834474             30          Admin
-6           7363736           50         Advertisement             
-8           373377             60         Finance 
-9           834474             80         Management
-10        834464              110      null
-11        834464              120      null
+<img width="1011" height="683" alt="image" src="https://github.com/user-attachments/assets/e760d1ef-a97c-492c-a8c8-790353dbb8e6" />
+
 
 The records containing the common values in dept_id field in both tables are 20, 30, 50, 60 and 80. Also 110 and 120 are there in left table but not in right table. In left outer join all the records of the left table are displayed and only the matching values of the right table are displayed. So 20, 30, 50, 60, 80, 110, 120 are displayed.
 
 
 Right Outer join: Display:
 
-Id          Salary            dept_id     dept_name
-null       null                    10          Security 
-1           373377             20          IT
-5           834474             30          Admin
-6           7363736           50         Advertisement             
-8           373377             60         Finance 
-9           834474             80         Management
-null       null.                  100        HR
+
+<img width="908" height="603" alt="image" src="https://github.com/user-attachments/assets/cab927d2-6e46-4c87-a1a2-5550d09a0c69" />
+
 
 The records containing the common values in dept_id field in both tables are 20, 30, 50, 60 and 80. Also 10 and 100 are there in right table but not in left table. In right outer join all the records of the right table are displayed and only the matching values of the left table are displayed. So 10, 20, 30, 50, 60, 80, 100 are displayed. 
 
 
 Full join: Display:
 
-Id          Salary            dept_id     dept_name
-null       null                    10          Security 
-1           373377             20          lT
-5           834474             30          Admin
-6           7363736           50         Advertisement             
-8           373377             60          Finance 
-9           834474             80          Management
-null       null                    100        HR
-10.       834474              110       null
-11.       834474              120       null
+<img width="753" height="583" alt="image" src="https://github.com/user-attachments/assets/5ba96010-e480-4fb8-860e-2b0f64081aca" />
+
 
 In full join all records are displayed. So all the records, 10, 20, 30, 50, 60, 80, 100, 110, 120 all are displayed. 
 
