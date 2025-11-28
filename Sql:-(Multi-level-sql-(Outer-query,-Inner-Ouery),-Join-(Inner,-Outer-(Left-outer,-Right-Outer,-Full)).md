@@ -131,21 +131,37 @@ Join sql :-
 
 Select employees.employee_id, employees.first_name, employees.salary, departments.department_id, departments.department_name from employees inner join departments on employees.department_id = departments.department_id; 
 
+<img width="1086" height="907" alt="image" src="https://github.com/user-attachments/assets/fca6878a-38b0-4987-b03c-2b20266f15cd" />
+
 
 
 2nd way: with alias:
 
 Select e.employee_id, e.first_name, e.salary, d.department_id, d.department_name from employees e inner join departments d on e.department_id = d.department_id; 
 
+
+<img width="1779" height="731" alt="image" src="https://github.com/user-attachments/assets/2e644ece-4adb-4ea8-9c70-50f902d21068" />
+
+
 Display all the employees from marketing department 
 
-Select e.employee_id,  e.first_name || ' ' || e.last_name "Full name", d.department name from employees e inner join departments d on e.department_id = d.department_id where d.department_name like 'Marketing';
+Select e.employee_id,  e.first_name || ' ' || e.last_name "Full name", d.department_name from employees e inner join departments d on e.department_id = d.department_id where d.department_name like 'Marketing';
+
+
+<img width="1890" height="207" alt="image" src="https://github.com/user-attachments/assets/6f04ce8a-c483-4fda-b20b-738d6d440206" />
+
 
 
 Select e.employee_id, e.first_name, e.salary, d.department_id, d.department_name from employees e left outer join departments d on e.department_id = d.department_id; 
 
+<img width="1847" height="659" alt="image" src="https://github.com/user-attachments/assets/73b556dc-b479-444e-b3f4-d4cbe7c007bb" />
+
+
 
 Select e.employee_id, e.first_name, e.salary, d.department_id, d.department_name from departments d right outer join employees e on e.department_id = d.department_id; 
+
+
+<img width="1759" height="739" alt="image" src="https://github.com/user-attachments/assets/34fc1d17-1270-4dff-954c-7cd9ccb15bc5" />
 
 
 Both will show the same things.
@@ -161,7 +177,13 @@ So they both will show the same thing.
 
 Select e.employee_id, e.first_name, e.salary, e.department_id, d.department_name from employees e right outer join departments d on e.department_id = d.department_id; 
 
-This query will display only the matching records in the first_name, salary and department_id field and all the records of the department_name field. 
+This query will display only the matching records in the first_name, salary and department_id field and all the records of the department_name field.
+
+
+<img width="1849" height="511" alt="image" src="https://github.com/user-attachments/assets/97115b5d-1ea3-4c7b-89b8-84b8717b6db4" />
+
+<img width="1264" height="698" alt="image" src="https://github.com/user-attachments/assets/9c57b9e1-e2ba-4bcf-a904-d3f3e1a6d30b" />
+ 
 
 
 Select e.employee_id, e.first_name, e.salary, d.department_id, d.department_name from employees e right outer join departments d on e.department_id = d.department_id; 
@@ -170,7 +192,26 @@ This query will display only the matching records in the first_name, salary and 
 
 
 
+<img width="1857" height="671" alt="image" src="https://github.com/user-attachments/assets/175159a3-cd76-484e-a9aa-8ad9b7c69f30" />
+
+<img width="1178" height="682" alt="image" src="https://github.com/user-attachments/assets/2f97530a-afbb-4f08-b365-7d1662ce017e" />
+
+
+
 Select e.employee_id, e.first_name, e.salary, d.department_id, d.department_name from employees e full join departments d on e.department_id = d.department_id; 
 
 
 This will display all the records from both the table. 
+
+<img width="1803" height="624" alt="image" src="https://github.com/user-attachments/assets/f41897b2-0f06-4925-9149-dbdb52a3d680" />
+
+
+select d.department_name, max(e.salary) "Maximum Salary", e.first_name || ' ' || e.last_name "Full Name" from departments d left outer join employees e on d.department_id = e.department_id where salary = (select max(e.salary), d.department_name from employees e inner join departments d on e.department_id = d.department_id group by d.department_name) group by d.department_name, e.first_name || ' ' || e.last_name order by max(salary);
+
+
+<img width="1910" height="302" alt="image" src="https://github.com/user-attachments/assets/92b15d7b-0532-4b96-af4d-d493a0020b56" />
+
+select t1.department_name, t1.salary , t2.first_name || ' ' || t2.last_nname from (select max(e.salary) "Maximum Salary", d.department_name "Department" from employees e inner join departments d on e.department_id = d.department_id group by d.department_name order by max(salary) ) t1 inner join employees t2 on t1.department_id = t2.department_id order by t1."Maximum Salary";
+
+
+<img width="1899" height="237" alt="image" src="https://github.com/user-attachments/assets/a3fb2398-4590-465d-a700-ddbfead48b16" />
