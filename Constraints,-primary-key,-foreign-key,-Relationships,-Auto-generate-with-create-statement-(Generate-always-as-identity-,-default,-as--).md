@@ -86,6 +86,10 @@ Create table emp2 as select * from employees;
 This is will create a copy of the table employees into table emp2 structure and record both. 
 
 
+<img width="808" height="495" alt="image" src="https://github.com/user-attachments/assets/9b2ea3d3-c174-4324-b1be-9e0b39c6e217" />
+
+
+
 Create table emp3 as select * from employees;
 
 Delete from emp3;
