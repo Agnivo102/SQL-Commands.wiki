@@ -6,7 +6,8 @@ When first creating a table first ask what are the fields. Then ask what type of
 
 create table emp1
 (
-empno number // If written like this like nothing after the number that will only take 13 digit number only. so write like this. so write empno number(3),
+empno number // If written like this like nothing after the number that will only take 13 digit number only. so write like this. so write empno 
+Salary number(3), or number(3,2) // 3 will be size and 2 will be the decimal places
 ename char(40) // this will also work but we write // varchar2(40),
 
 
