@@ -183,4 +183,34 @@ I. Primary key
 To restrict insertion of data into a field we use constraints. 
 
 
-Now to set a primary key we have to restrict. We will provide a
+Constraint is use to restrict the entering of data in a field.
+
+
+Primary key constraint and unique key constraint is both are almost same that both don't allow duplicate values. The only difference is that primary key constraint also don't allow null value which unique key constraint allow.
+To create a primary key constraint during table creation:
+
+create table emp1
+    (
+    empno number(3),
+    ename varchar2(40),
+    sal number(10, 2),
+    constraint cname primary key (empno)
+    );
+
+cname is constraint name and it can be any name.
+
+Remove a constraint:
+
+alter table emp1 drop constraint cname;
+
+
+Add a constraint after table creation:
+
+alter table emp1 add contraint cname2 primary key (empno);
+
+
+
+
+
+
+
