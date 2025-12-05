@@ -1,0 +1,175 @@
+
+DDL:-
+
+
+When first creating a table first ask what are the fields. Then ask what type of data will be in those fields. If its numeric type then the data type will be number. 
+
+create table emp1
+(
+empno number // If written like this like nothing after the number that will only take 13 digit number only. so write like this. so write empno number(3),
+ename char(40) // this will also work but we write // varchar2(40),
+
+
+
+
+With char(10)
+
+Internally for each and every record or row it creates a space. With char 10 it will create 10 space. Each space is 1 byte. Now we store a data for example raj. This name will require 3 bytes(each character in a cell 1 byte). But the remaining 7 bytes space will be blank but it will be occupied by char 10. 
+
+Now this space wastage is negligible. But for example in big enterprises if 7 byte is wasted for each record then thats a huge wastage as they have trillions of record. 
+
+With varchar2(10). 
+
+This will allocate 10 space also. After entering raj in that space the remaining blank 7 bytes will not occupied by varchar2. 
+
+But lets say after 4 months that data is changed to raj sharma. Now this will occupy the total 10 bytes which was originally allocated to the data. But if data more than 10 bytes were entered then it will show an error. 
+
+This is the difference between char and varchar2. Char is static while varchar is dynamic. 
+
+
+
+Create a table:- 
+
+Create table emp1
+(
+empno number(3),
+ename varchar2(40),
+Salary number (6)
+);
+
+
+Changing an existing table structure:-
+
+
+Add a new column:-
+
+Alter table emp1 add doj date;
+
+
+A new column doj with datatype date is added. 
+
+Rename a column:-
+
+Alter table emp1 rename column salary to sal;
+
+
+Remove a column:-
+
+Alrer table emp1 drop column doj;
+
+
+
+Added it again. 
+
+Alter table add doj number(6);
+
+
+But by mistake added it as number instaed of date. 
+
+
+Modify the type of a column:- 
+
+
+Alter table emp1 modify doj date;
+
+
+The doj column again becomes date type.
+
+
+
+
+DML:-
+
+
+Insert data into a table:-
+
+
+Insert into emp1 (empno, doj, ename, sal) values (1, to_date('10/06/2025', 'dd/mm/yyyy'), 'raj', 236585);
+
+
+In insert command we can give the order of column as we wish. 
+
+
+
+
+Insert into emp1 (empno, ename, doj, sal) values (&id, '&name', to_date('&dt', 'dd/mm/yyyy'), %salary);
+
+
+This will ask the value from user not the programmer. 
+
+
+Then user can type r and copy the command multiple times and enter a large amount of values. 
+
+
+
+ If you open another instance of the database (another putty instance) and try to see the data inserted into emp1 with select you can't see anything. But you can see the data into the old instance where you are working. Why is that?
+
+Because we haven't save the changes made into the data. 
+
+To save the data, we need 
+
+Commit;
+
+After executing any DML we need to use commit (TCL) to save it. 
+
+After that we can see the data in another instance. 
+
+
+Lets insert another value
+
+
+Alter table emp1 add deptno number(4);
+
+Then added a new column. But without committing the new reocord and the altered table structure will show in the new instance 
+
+Because DDL is auto commit. DML is not auto commit. 
+
+Here after DML commit we used DDL. So it auto commited the changes without manually commiting it. 
+
+Insert into emp1 (empno, ename) values (5, 'dominic');
+
+After this the rest 2 columns will have null value in that record. This is how we insert null. 
+
+
+Update a record
+
+Update em1 set sal = 55000;
+
+If this is the sql then it will update the field salary in all the records. 
+
+
+Rollback;
+
+
+This TCL is like undo for windows in database. The changes make after the last commit it will undo the database upto the last commit. Committed changes cannon be rollback. 
+
+
+Update emp1 set set sal =55000 where empno = 4;
+
+This will only changes the required row. 
+
+
+
+Delete from emp1 where empno = 3;
+
+Will delete the maching records. 
+
+
+Truncate table emp1;
+
+Will delete all the records from the table. 
+
+
+
+Truncate is a DDL statement which is auto commit. This cannot be rollback. 
+
+
+Now lets create a script for creating a table.
+
+Exit the sql and 
+
+
+ create table emp1
+    (
+    empno number(3),
+    ename varchar2(40),
