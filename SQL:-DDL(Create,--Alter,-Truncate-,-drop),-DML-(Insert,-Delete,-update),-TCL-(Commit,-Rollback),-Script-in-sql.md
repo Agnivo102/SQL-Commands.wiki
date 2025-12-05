@@ -95,6 +95,7 @@ Alter table emp1 modify doj date;
 The doj column again becomes date type.
 
 
+Only in case of modify and add the keyword column will not be used. For rename, drop column keyword will be used. (To remember easily)
 
 
 
@@ -156,13 +157,22 @@ After that we can see the data in another instance.
 
 Lets insert another value
 
+<img width="1687" height="556" alt="image" src="https://github.com/user-attachments/assets/61392cdd-a763-494c-babf-d2e77bc5cdde" />
+
+
 
 Alter table emp1 add deptno number(4);
 
 
 
 
+
+
 Then added a new column. But without committing the new reocord and the altered table structure will show in the new instance 
+
+
+<img width="1681" height="555" alt="image" src="https://github.com/user-attachments/assets/20378029-f129-435e-878c-794c7c5d2cad" />
+
 
 Because DDL is auto commit. DML is not auto commit. 
 
