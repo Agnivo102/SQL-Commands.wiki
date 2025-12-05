@@ -21,6 +21,8 @@ constraint cname primary key (d_id)
 These will give the same result. The difference is that we can't directly drop the primary key constraint with the first approach. For that we need to drop the column first then we can drop it. 
 
 
+
+
 Alter table emp2 drop constraint cname;
 
 
@@ -34,7 +36,15 @@ constraint c2 unique (info)
 
 
 
-. 
+<img width="457" height="170" alt="image" src="https://github.com/user-attachments/assets/420aa34e-7569-4153-bc23-46a9ff86e840" />
+
+
+<img width="552" height="269" alt="image" src="https://github.com/user-attachments/assets/737483d6-3d00-4d28-ae65-249ca0d8beb7" />
+
+
+<img width="912" height="275" alt="image" src="https://github.com/user-attachments/assets/210f2d6c-22a7-44bc-a408-4799cc74edd4" />
+
+
 
 
 Primary key is mandatory for nearly every table specially master tables. 
@@ -54,7 +64,28 @@ Alter table emp1 add dept_id number(4);
 Then create the relationship. 
 
 
+<img width="863" height="350" alt="image" src="https://github.com/user-attachments/assets/36509199-046b-4ef9-ae5a-bd307a89096d" />
+
+
+<img width="938" height="205" alt="image" src="https://github.com/user-attachments/assets/488f86fd-c125-4884-add8-001711e2d8bd" />
+
+
+<img width="1014" height="776" alt="image" src="https://github.com/user-attachments/assets/30e43791-ff51-4196-b510-0102cbfbf694" />
+
+
+
+<img width="1206" height="555" alt="image" src="https://github.com/user-attachments/assets/aa2f7020-073b-4a6f-af63-1567b0442c15" />
+
+
+
+
+
+
 Alter table emp1 add constraint frn foreign key (dept_id) references dept(dept_id);
+
+
+<img width="890" height="688" alt="image" src="https://github.com/user-attachments/assets/6ca6ad23-3a5c-4e47-bd56-f340e8c23bd5" />
+
 
 
 This create a foreign key constraint in emp1 table and create a relationship between these 2 tables. This foreign key constraint will now restrict the values entering into the dept_id field. The restriction is that only the values present in the dept table can be added into that field of emp1 table. 
