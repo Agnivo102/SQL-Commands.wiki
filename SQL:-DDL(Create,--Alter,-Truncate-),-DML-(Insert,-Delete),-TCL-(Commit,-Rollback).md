@@ -1,16 +1,4 @@
-
 DDL:-
-
-
-When first creating a table first ask what are the fields. Then ask what type of data will be in those fields. If its numeric type then the data type will be number. 
-
-create table emp1
-(
-empno number // If written like this like nothing after the number that will only take 13 digit number only. so write like this. so write empno 
-Salary number(3), or number(3,2) // 3 will be size and 2 will be the decimal places
-ename char(40) // this will also work but we write // varchar2(40),
-
-
 
 
 With char(10)
@@ -167,10 +155,32 @@ Truncate is a DDL statement which is auto commit. This cannot be rollback.
 
 Now lets create a script for creating a table.
 
-Exit the sql and 
+Exit the sql temporarily with  ! 
+
+Create a file and edit it. The file will have extension .sql
 
 
- create table emp1
-    (
-    empno number(3),
-    ename varchar2(40),
+Write the create statement for a table
+
+Then write the insert statement
+
+(During writting insert if you dont write the columns in () then it will just insert in the default order so you will have to do it in default order.)
+
+Write a select statement. 
+
+Now type exit and return to the sql. Then write
+
+@/home/agnivo/filename.sql (@path of the file)
+
+This will execute the script.
+
+
+There are 3 types of constraints:
+I. Primary key
+2. Unique
+3. Foreign key
+
+To restrict insertion of data into a field we use constraints. 
+
+
+Now to set a primary key we have to restrict. We will provide a
