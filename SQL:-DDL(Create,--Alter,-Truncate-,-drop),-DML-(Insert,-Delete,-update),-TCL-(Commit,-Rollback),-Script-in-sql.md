@@ -98,6 +98,10 @@ The doj column again becomes date type.
 Only in case of modify and add the keyword column will not be used. For rename, drop column keyword will be used. (To remember easily)
 
 
+<img width="707" height="289" alt="image" src="https://github.com/user-attachments/assets/203c904f-f3c4-482f-a415-518a22fa4cdb" />
+
+
+
 
 
 DML:-
@@ -161,6 +165,8 @@ Lets insert another value
 
 
 
+
+
 Alter table emp1 add deptno number(4);
 
 
@@ -202,12 +208,26 @@ This will only changes the required row.
 
 
 
-Delete from emp1 where empno = 3;
+Delete from emp1 where empno = 3
+
+
+
+<img width="733" height="391" alt="image" src="https://github.com/user-attachments/assets/6f093c2e-3aa1-47f5-9951-10feaba1a2ac" />
+
+
+<img width="747" height="425" alt="image" src="https://github.com/user-attachments/assets/c777b5ac-d847-4638-8aad-d7b6e7240275" />
+
+
+
 
 Will delete the maching records. 
 
 
 Truncate table emp1;
+
+
+
+
 
 Will delete all the records from the table. 
 
@@ -278,6 +298,11 @@ Add a constraint after table creation:
 alter table emp1 add contraint cname2 primary key (empno);
 
 
+<img width="975" height="701" alt="image" src="https://github.com/user-attachments/assets/8b1026ec-dc5b-4cb8-8b77-dd5b291590b8" />
+
+
+
+<img width="955" height="486" alt="image" src="https://github.com/user-attachments/assets/d679dfbe-cf92-4c9f-a852-57780cff8c36" />
 
 
 
