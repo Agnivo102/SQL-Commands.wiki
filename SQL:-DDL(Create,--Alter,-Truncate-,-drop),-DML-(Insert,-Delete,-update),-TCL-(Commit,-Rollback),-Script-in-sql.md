@@ -35,12 +35,19 @@ Salary number (6)
 );
 
 
+<img width="409" height="222" alt="image" src="https://github.com/user-attachments/assets/9f45554d-b434-43a4-a84d-6f8ed30285b0" />
+
+
 Changing an existing table structure:-
 
 
 Add a new column:-
 
 Alter table emp1 add doj date;
+
+
+<img width="718" height="483" alt="image" src="https://github.com/user-attachments/assets/d4f26ceb-29c2-4b19-bbbb-50835b866207" />
+
 
 
 A new column doj with datatype date is added. 
@@ -50,15 +57,26 @@ Rename a column:-
 Alter table emp1 rename column salary to sal;
 
 
+<img width="742" height="290" alt="image" src="https://github.com/user-attachments/assets/e988d557-b986-4b0d-9d02-a5348d5f1fc1" />
+
+
+
 Remove a column:-
 
 Alrer table emp1 drop column doj;
+
+
+<img width="727" height="265" alt="image" src="https://github.com/user-attachments/assets/0c5003b5-d17b-4a03-ae2e-d5b447f34001" />
+
 
 
 
 Added it again. 
 
 Alter table add doj number(6);
+
+<img width="654" height="295" alt="image" src="https://github.com/user-attachments/assets/87261894-1f9f-4eda-acfa-256b0650c572" />
+
 
 
 But by mistake added it as number instaed of date. 
@@ -70,7 +88,13 @@ Modify the type of a column:-
 Alter table emp1 modify doj date;
 
 
+<img width="772" height="290" alt="image" src="https://github.com/user-attachments/assets/5f2ea8ad-8cf4-4ba9-9b71-1a5379b70371" />
+
+
+
 The doj column again becomes date type.
+
+
 
 
 
@@ -87,25 +111,43 @@ Insert into emp1 (empno, doj, ename, sal) values (1, to_date('10/06/2025', 'dd/m
 In insert command we can give the order of column as we wish. 
 
 
+<img width="805" height="264" alt="image" src="https://github.com/user-attachments/assets/b167cf77-9b1b-4670-b023-a1732745e03e" />
 
 
 Insert into emp1 (empno, ename, doj, sal) values (&id, '&name', to_date('&dt', 'dd/mm/yyyy'), %salary);
 
 
+
 This will ask the value from user not the programmer. 
+
+
+<img width="808" height="379" alt="image" src="https://github.com/user-attachments/assets/78856e03-b082-4484-8c2f-0ac684f76cf4" />
+
 
 
 Then user can type r and copy the command multiple times and enter a large amount of values. 
 
+<img width="807" height="466" alt="image" src="https://github.com/user-attachments/assets/dceeb6b5-986b-424e-b576-8229ecb60c90" />
+
 
 
  If you open another instance of the database (another putty instance) and try to see the data inserted into emp1 with select you can't see anything. But you can see the data into the old instance where you are working. Why is that?
+
+
+
+<img width="1689" height="551" alt="image" src="https://github.com/user-attachments/assets/df5cb3d4-0205-4e90-b6ca-33e335e3be15" />
+
+
 
 Because we haven't save the changes made into the data. 
 
 To save the data, we need 
 
 Commit;
+
+<img width="1678" height="545" alt="image" src="https://github.com/user-attachments/assets/ad251b20-e664-44f6-bc3c-37dd138ca18f" />
+
+
 
 After executing any DML we need to use commit (TCL) to save it. 
 
@@ -116,6 +158,9 @@ Lets insert another value
 
 
 Alter table emp1 add deptno number(4);
+
+
+
 
 Then added a new column. But without committing the new reocord and the altered table structure will show in the new instance 
 
@@ -167,6 +212,9 @@ Exit the sql temporarily with  !
 
 Create a file and edit it. The file will have extension .sql
 
+<img width="817" height="157" alt="image" src="https://github.com/user-attachments/assets/856d10cc-9f49-4cc8-b674-c86a67c58885" />
+
+
 
 Write the create statement for a table
 
@@ -179,6 +227,9 @@ Write a select statement.
 Now type exit and return to the sql. Then write
 
 @/home/agnivo/filename.sql (@path of the file)
+
+<img width="817" height="279" alt="image" src="https://github.com/user-attachments/assets/5032eb5c-809d-4fb2-ae5d-9cc3cbd34ec9" />
+
 
 This will execute the script.
 
