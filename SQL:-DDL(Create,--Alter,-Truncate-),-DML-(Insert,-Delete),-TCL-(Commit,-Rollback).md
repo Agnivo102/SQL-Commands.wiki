@@ -1,6 +1,14 @@
 DDL:-
 
 
+Create table emp1 
+( 
+empno number // if written like this then it will only allow value upto 13 digit number. As we don't need as many we will use number(3)
+ ename char(10), 
+Salary number (6) // or salary(6, 2) 6 is the number of digits allowed. 2 is the allowed decimal places.
+);
+
+
 With char(10)
 
 Internally for each and every record or row it creates a space. With char 10 it will create 10 space. Each space is 1 byte. Now we store a data for example raj. This name will require 3 bytes(each character in a cell 1 byte). But the remaining 7 bytes space will be blank but it will be occupied by char 10. 
