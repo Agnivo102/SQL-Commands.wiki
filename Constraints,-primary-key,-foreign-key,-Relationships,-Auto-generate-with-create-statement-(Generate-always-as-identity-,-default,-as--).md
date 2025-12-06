@@ -78,6 +78,9 @@ Then create the relationship.
 
 
 
+Lets try to create another relation between 2 more tables:
+
+
 
 
 
