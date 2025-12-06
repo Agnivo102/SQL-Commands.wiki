@@ -61,6 +61,13 @@ A primary key should be use in a foriegn key constraint.
 Alter table emp1 add dept_id number(4);
 
 
+Alter table emp1 add constraint frn foreign key (dept_id) references dept(dept_id);
+
+
+<img width="890" height="688" alt="image" src="https://github.com/user-attachments/assets/6ca6ad23-3a5c-4e47-bd56-f340e8c23bd5" />
+
+
+
 Then create the relationship. 
 
 
@@ -84,10 +91,7 @@ Lets try to create another relation between 2 more tables:
 
 
 
-Alter table emp1 add constraint frn foreign key (dept_id) references dept(dept_id);
 
-
-<img width="890" height="688" alt="image" src="https://github.com/user-attachments/assets/6ca6ad23-3a5c-4e47-bd56-f340e8c23bd5" />
 
 
 
@@ -145,6 +149,14 @@ salary number(10) default 15000,
 bonus number(6),
 Total_sal number(20) as (salary + bonus)
 );
+
+
+
+<img width="506" height="244" alt="image" src="https://github.com/user-attachments/assets/5d3f431f-d33c-4032-a750-90ce97ca4c87" />
+
+
+<img width="921" height="841" alt="image" src="https://github.com/user-attachments/assets/98613ffa-7866-4b69-ab61-36379522d445" />
+
 
 For the first column even if we don't give values here it will auto generate value from 1,2,3 ....n. 
 
