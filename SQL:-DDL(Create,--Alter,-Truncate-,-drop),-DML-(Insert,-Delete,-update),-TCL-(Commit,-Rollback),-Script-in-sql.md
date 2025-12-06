@@ -208,6 +208,11 @@ This will only changes the required row.
 
 
 
+<img width="1022" height="727" alt="image" src="https://github.com/user-attachments/assets/f041fcc7-dbb9-422e-8742-b199fd626f14" />
+
+
+
+
 Delete from emp1 where empno = 3
 
 
