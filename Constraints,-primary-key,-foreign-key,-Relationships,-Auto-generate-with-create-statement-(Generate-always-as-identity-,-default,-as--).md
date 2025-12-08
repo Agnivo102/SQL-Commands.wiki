@@ -64,11 +64,17 @@ Alter table emp1 add dept_id number(4);
 Alter table emp1 add constraint frn foreign key (dept_id) references dept(dept_id);
 
 
+This create a foreign key constraint in emp1 table and create a relationship between these 2 tables. This foreign key constraint will now restrict the values entering into the dept_id field. The restriction is that only the values present in the dept table can be added into that field of emp1 table. 
+
+Now we can insert a value into dept table and then only we can enter value into emp1 table. 
+
+
+
 <img width="890" height="688" alt="image" src="https://github.com/user-attachments/assets/6ca6ad23-3a5c-4e47-bd56-f340e8c23bd5" />
 
 
 
-Then create the relationship. 
+Lets create a relationship. 
 
 
 <img width="863" height="350" alt="image" src="https://github.com/user-attachments/assets/36509199-046b-4ef9-ae5a-bd307a89096d" />
@@ -89,15 +95,6 @@ Lets try to create another relation between 2 more tables:
 
 
 
-
-
-
-
-
-
-This create a foreign key constraint in emp1 table and create a relationship between these 2 tables. This foreign key constraint will now restrict the values entering into the dept_id field. The restriction is that only the values present in the dept table can be added into that field of emp1 table. 
-
-Now we can insert a value into dept table and then only we can enter value into emp1 table. 
 
 
 One more thing about foreign key constraint relation. We can make the fields of different names like dept_id is one and its reference is deptno this is possible. The relation will be created. But the main thing is that the data type should match. 
