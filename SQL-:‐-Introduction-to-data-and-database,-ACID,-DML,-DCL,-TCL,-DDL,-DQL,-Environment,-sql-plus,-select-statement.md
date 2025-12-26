@@ -181,6 +181,9 @@ Select employee_id empno, first_name || last_name "Full name", salary as "Montly
 
 Select employee_id as empno, first_name || last_name "Full Name", salary "Montly Salary" from employees;
 
+|| (double pipeline ) is called concatenate operator.  
+This one wil not have a space between first name and last name. So, 
+
 Select employee_id empno, first_name || ' ' || last_name "Full name", salary as "Montly Salary", (salary *10)/100 "PF", salary * 4 "Queterly Salary" from employees where salary > 10000;
 
 <img width="1881" height="885" alt="image" src="https://github.com/user-attachments/assets/ef022da0-bc0f-40ae-9db5-f08966d2abed" />
@@ -189,8 +192,7 @@ Select employee_id empno, first_name || ' ' || last_name "Full name", salary as 
 <img width="1899" height="563" alt="image" src="https://github.com/user-attachments/assets/4d373486-18cf-4286-80c9-d406d869b0c2" />
 
 
-|| (double pipeline ) is called concatenate operator.  
-This one wil not have a space between first name and last name. So, 
+
 
 Select employee_id empno, first_name || last_name "Full name", salary as "Montly Salary", (salary *10)/100 "PF", salary * 4 "Queterly Salary" from employees where salary > 10000;
 
